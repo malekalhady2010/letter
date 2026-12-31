@@ -37,7 +37,104 @@ input,button{font:inherit;font-size:1.1rem;border-radius:20px;border:0;padding:8
 input{width:160px;text-align:center;background:var(--paper);color:var(--ink)}
 button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);cursor:pointer}
 #msg{min-height:1.8em;font-size:1.3rem}
-#count{direction:ltr;font-size:1.8rem}
+
+/* Redesigned Vintage Burgundy & Gold Countdown */
+.countdown-wrap{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:14px 20px 16px;
+  margin-top:2px;
+  min-width:min(320px,88vw);
+  border-radius:22px;
+  background:rgba(42,3,9,0.55);
+  border:1px solid rgba(243,217,141,0.45);
+  box-shadow:0 12px 28px rgba(0,0,0,0.42),inset 0 0 18px rgba(247,227,166,0.12);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+#label{
+  font-family:'Aref Ruqaa',serif;
+  font-size:1.18rem;
+  color:#f7e3a6;
+  letter-spacing:.3px;
+  text-shadow:0 2px 10px rgba(247,227,166,0.3);
+}
+#count{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  direction:ltr;
+  font-variant-numeric:tabular-nums;
+}
+.cd-tile{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:58px;
+  padding:8px 10px 6px;
+  border-radius:16px 16px 12px 12px;
+  background:linear-gradient(160deg,rgba(122,11,28,0.55),rgba(42,3,9,0.78));
+  border:1px solid rgba(243,217,141,0.38);
+  box-shadow:0 6px 14px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,240,200,0.22);
+}
+.cd-num{
+  font-family:'Dancing Script',cursive;
+  font-weight:700;
+  font-size:1.9rem;
+  line-height:1.05;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff3c4 0%,#f7e3a6 45%,#d9a841 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(217,168,65,0.35));
+}
+.cd-unit{
+  font-family:'Aref Ruqaa',serif;
+  font-size:.82rem;
+  color:rgba(255,240,243,0.88);
+  margin-top:2px;
+  line-height:1.2;
+}
+.cd-sep{
+  font-family:'Dancing Script',cursive;
+  font-size:1.7rem;
+  color:#f3d98d;
+  opacity:.85;
+  transform:translateY(-8px);
+  user-select:none;
+}
+.cd-year{
+  font-family:'Dancing Script',cursive;
+  font-weight:700;
+  font-size:3rem;
+  line-height:1.1;
+  background:linear-gradient(180deg,#fff7d6 0%,#ffd86b 50%,#c49a45 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 16px rgba(255,216,107,0.6));
+  animation:yearGlow 1.8s ease-in-out infinite alternate;
+}
+@keyframes yearGlow{
+  from{filter:drop-shadow(0 0 10px rgba(255,216,107,0.45))}
+  to{filter:drop-shadow(0 0 24px rgba(255,216,107,0.85))}
+}
+#fireworksCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:15;
+  display:none;
+}
+
 .full{position:fixed;inset:0;z-index:9;overflow:auto;background:radial-gradient(circle,#5c0d18,#24040a);color:#3d2505;display:flex;flex-direction:column;padding:calc(30px + env(safe-area-inset-top,0px)) 6px 130px;box-sizing:border-box;font-size:1.3rem;line-height:2;animation:zoom 1s cubic-bezier(.2,.8,.2,1) both}
 .full>div{position:relative;width:100%;max-width:34rem;min-height:100%;margin:0 auto;box-sizing:border-box;border:34px solid transparent;border-image:var(--lace) 34 round;background:#f0e0bd padding-box;color:#4a1a14;padding:30px 8px 110px;filter:drop-shadow(0 12px 14px #000a);flex:none}
 .full p{margin:0 0 .5em}
@@ -59,7 +156,7 @@ button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);curso
 @keyframes drawSig{to{stroke-dashoffset:0}}
 @keyframes zoom{from{transform:scale(.2);opacity:0;border-radius:40px}}
 @keyframes show{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
-@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}.cd-year{animation:none}}
 /* Floating Pill Music Player */
 body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .full{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
@@ -97,12 +194,13 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .m-attach{display:flex;align-items:center;gap:4px}
 .m-icon-btn{width:20px;height:20px;padding:0;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(255,250,240,.85);color:#6b0f1f;display:grid;place-items:center;cursor:pointer;text-decoration:none;font-size:.7rem;line-height:1}
 .m-icon-btn:hover{background:#f3e4c3}
-@media(max-width:420px){.music-bar{gap:7px;padding:7px 9px 7px 11px}.vinyl{width:38px;height:38px}.m-play{width:34px;height:34px}.m-btn{width:25px;height:25px}.m-artist{display:none}}
+@media(max-width:420px){.music-bar{gap:7px;padding:7px 9px 7px 11px}.vinyl{width:38px;height:38px}.m-play{width:34px;height:34px}.m-btn{width:25px;height:25px}.m-artist{display:none}.cd-tile{min-width:52px;padding:7px 8px 5px}.cd-num{font-size:1.65rem}}
 @media(prefers-reduced-motion:reduce){.vinyl,.m-wave i{animation:none}}
 </style>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 <h1 dir="ltr" style="font:700 2.3rem 'Dancing Script',cursive;color:#ffc2d4">To my fav person ♥</h1>
 <div class="stage">
   <span class="back"></span>
@@ -131,7 +229,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   <button id="go">افتحي</button>
 </div>
 <div id="msg" role="status"></div>
-<div>
+<div class="countdown-wrap">
   <div id="label">فاضل على السنة الجديدة</div>
   <div id="count"></div>
 </div>
@@ -187,17 +285,130 @@ for (let i = 0; i < 55; i++) {
   $('sky').append(s);
 }
 
+// Fireworks Engine
+const fwCanvas = $('fireworksCanvas');
+const fwCtx = fwCanvas ? fwCanvas.getContext('2d') : null;
+let fwParticles = [];
+let fwStarted = false;
+let fwTimer = null;
+
+function resizeFireworks() {
+  if (!fwCanvas || !fwCtx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fwCanvas.width = window.innerWidth * dpr;
+  fwCanvas.height = window.innerHeight * dpr;
+  fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function spawnFireworkBurst(x, y) {
+  const colors = ['#f7e3a6', '#ffd86b', '#ff8fab', '#ff4d6d', '#fffaf6'];
+  const count = 48;
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+    const speed = 1.6 + Math.random() * 4.6;
+    fwParticles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      decay: 0.012 + Math.random() * 0.014,
+      size: 1.8 + Math.random() * 2.2,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animateFireworks() {
+  if (!fwCtx || !fwCanvas) return;
+  fwCtx.globalCompositeOperation = 'destination-out';
+  fwCtx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+  fwCtx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+
+  fwCtx.globalCompositeOperation = 'lighter';
+  for (let i = fwParticles.length - 1; i >= 0; i--) {
+    const p = fwParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.048; // gravity
+    p.vx *= 0.985;
+    p.alpha -= p.decay;
+
+    if (p.alpha <= 0.02) {
+      fwParticles.splice(i, 1);
+      continue;
+    }
+
+    fwCtx.save();
+    fwCtx.globalAlpha = Math.max(0, p.alpha);
+    fwCtx.fillStyle = p.color;
+    fwCtx.beginPath();
+    fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    fwCtx.fill();
+    fwCtx.restore();
+  }
+
+  requestAnimationFrame(animateFireworks);
+}
+
+function startFireworks() {
+  if (fwStarted || !fwCanvas || !fwCtx) return;
+  fwStarted = true;
+  resizeFireworks();
+  fwCanvas.style.display = 'block';
+
+  // Initial celebratory bursts
+  spawnFireworkBurst(window.innerWidth * 0.28, window.innerHeight * 0.28);
+  setTimeout(() => spawnFireworkBurst(window.innerWidth * 0.72, window.innerHeight * 0.24), 260);
+  setTimeout(() => spawnFireworkBurst(window.innerWidth * 0.5, window.innerHeight * 0.2), 520);
+
+  // Continuous festive fireworks
+  fwTimer = setInterval(() => {
+    spawnFireworkBurst(
+      window.innerWidth * (0.14 + Math.random() * 0.72),
+      window.innerHeight * (0.12 + Math.random() * 0.42)
+    );
+  }, 680);
+
+  animateFireworks();
+}
+
+window.addEventListener('resize', resizeFireworks);
+
+// Exposed helper to preview fireworks anytime from DevTools Console
+window.testFireworks = function () {
+  $('label').textContent = 'كل سنة وانتي طيبة 🎉';
+  $('count').innerHTML = '<span class="cd-year">2027</span>';
+  startFireworks();
+};
+
 // Countdown timer
+let celebrated = false;
 function tick() {
-  const d = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+  const diff = target - Date.now();
+  const d = Math.max(0, Math.ceil(diff / 1000));
   const p = n => String(n).padStart(2, '0');
-  if (!d) {
-    $('label').textContent = 'كل سنة وانتي طيبة 🎉';
-    $('count').textContent = '2027';
+  if (d <= 0) {
+    if (!celebrated) {
+      celebrated = true;
+      $('label').textContent = 'كل سنة وانتي طيبة 🎉';
+      $('count').innerHTML = '<span class="cd-year">2027</span>';
+      startFireworks();
+    }
     return;
   }
   const days = Math.floor(d / 86400);
-  $('count').textContent = (days ? days + 'd ' : '') + [Math.floor(d / 3600) % 24, Math.floor(d / 60) % 60, d % 60].map(p).join(':');
+  const hours = Math.floor(d / 3600) % 24;
+  const mins = Math.floor(d / 60) % 60;
+  const secs = d % 60;
+
+  const tile = (num, unit) => `<div class="cd-tile"><span class="cd-num">${p(num)}</span><span class="cd-unit">${unit}</span></div>`;
+  const parts = [];
+  if (days > 0) parts.push(tile(days, 'أيام'));
+  parts.push(tile(hours, 'ساعات'));
+  parts.push(tile(mins, 'دقائق'));
+  parts.push(tile(secs, 'ثواني'));
+  $('count').innerHTML = parts.join('<span class="cd-sep">:</span>');
 }
 tick();
 setInterval(tick, 1000);
