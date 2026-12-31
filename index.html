@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جواب ليكي</title>
+<meta name="claude:search" content="جواب رأس السنة: ظرف عليه Happy New Year وتلج وقلوب، بيتفتح بكلمة سر بعد الساعة ١٢ ومعاه عداد تنازلي. A New Year love letter with countdown.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--env:#e8798f;--flap:#cf556f;--paper:#fffaf6;--ink:#3b2133;--text:#fff0f3;color-scheme:dark}
+html{background:#2a0309}
+body{margin:0;min-height:100vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23ff4d6d' fill-opacity='.13'%3E%3Cpath d='M22 34C2 20 10 6 22 16C34 6 42 20 22 34Z'/%3E%3Cpath d='M66 76C54 68 59 59 66 65C73 59 78 68 66 76Z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 50% 40%,#7a0b1c,#2a0309 75%) fixed;color:var(--text);font-family:'Aref Ruqaa',serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px 0;overflow-x:hidden}
+h1{margin:0;font-size:2rem}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+#sky span{position:absolute;top:-30px;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh) rotate(180deg)}}
+.stage{position:relative;width:min(320px,86vw);height:220px;margin-top:150px;filter:drop-shadow(0 18px 24px #0009)}
+.back,.front,.flap{position:absolute;inset:0}
+.back{background:#b79a63;border-radius:4px}
+.front,.flap{background:linear-gradient(135deg,#f7e3a6,#a87c2f,#f3d98d)}
+.front{clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:0 0 4px 4px;z-index:3}
+.flap{clip-path:polygon(0 0,100% 0,50% 55%);transform-origin:top;transition:transform .5s;z-index:4}
+.front::after,.flap::after{content:'';position:absolute;inset:0;clip-path:inherit}
+.front::after{top:2px;background:linear-gradient(160deg,#fbf6ea,#e6d8bc)}
+.flap::after{bottom:2px;background:linear-gradient(#efe3c8,#fbf6ea)}
+.hny{position:absolute;bottom:14px;left:0;right:0;z-index:5;font:700 2rem 'Dancing Script',cursive;direction:ltr;color:#8a6420}
+.snowcap{display:block;position:absolute;top:-20px;left:-8px;right:-8px;height:58px;z-index:6;border-radius:0;pointer-events:none;filter:drop-shadow(0 4px 3px #0006);transition:opacity .4s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 336 58' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.6' stop-color='%23f2f7ff'/%3E%3Cstop offset='1' stop-color='%23c3d3ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M2 27C3 15 18 16 30 11C48 3 62 13 84 10C104 2 126 5 144 10C165 13 182 2 205 7C224 12 243 4 264 9C285 13 298 5 315 13C330 17 337 22 333 30C329 37 321 29 314 32C309 35 311 49 305 49C299 49 301 34 292 32C277 28 268 38 252 34C240 31 236 33 233 42C231 48 226 47 225 40C223 30 205 31 190 33C171 36 164 28 146 32C133 35 131 36 128 52C126 60 119 58 119 50C119 35 111 32 97 31C82 30 73 38 59 33C50 30 45 33 43 41C41 47 36 45 35 39C34 29 3 39 2 27Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.seal{position:absolute;top:55%;left:50%;width:56px;height:56px;margin:-30px 0 0 -28px;border-radius:50%;z-index:5;display:grid;place-items:center;font-size:1.6rem;color:#f3d98d;background:radial-gradient(circle at 35% 30%,#b3132b,#5c0312);box-shadow:0 3px 6px #0007,inset 0 0 0 4px #8d0b1f;transition:opacity .3s}
+.letter{position:absolute;inset:14px 16px;height:165px;background:linear-gradient(135deg,#f9e7a8,#d9b04c 30%,#fbeeb6 50%,#cfa23e 75%,#f3d67e);color:#3d2505;border:1px solid #c9a45c;border-radius:8px;padding:12px;font-size:1.1rem;line-height:1.9;z-index:2;overflow:auto;visibility:hidden;transition:transform .8s .4s,height .8s .4s}
+.letter>*{visibility:hidden}
+.letter p{margin:0}
+.open .letter{visibility:visible;transform:translateY(-165px);height:300px}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .snowcap,.open .seal{opacity:0}
+.lock{display:flex;gap:8px}
+input,button{font:inherit;font-size:1.1rem;border-radius:20px;border:0;padding:8px 16px}
+input{width:160px;text-align:center;background:var(--paper);color:var(--ink)}
+button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);cursor:pointer}
+#msg{min-height:1.8em;font-size:1.3rem}
+#count{direction:ltr;font-size:1.8rem}
+.full{position:fixed;inset:0;z-index:9;overflow:auto;background:radial-gradient(circle,#5c0d18,#24040a);color:#3d2505;display:flex;flex-direction:column;padding:calc(30px + env(safe-area-inset-top,0px)) 6px 130px;box-sizing:border-box;font-size:1.3rem;line-height:2;animation:zoom 1s cubic-bezier(.2,.8,.2,1) both}
+.full>div{position:relative;width:100%;max-width:34rem;min-height:100%;margin:0 auto;box-sizing:border-box;border:34px solid transparent;border-image:var(--lace) 34 round;background:#f0e0bd padding-box;color:#4a1a14;padding:30px 8px 110px;filter:drop-shadow(0 12px 14px #000a);flex:none}
+.full p{margin:0 0 .5em}
+.full h2{margin:0 0 .5em;font:700 2.6rem 'Dancing Script',cursive;direction:ltr;color:#6b0f1f}
+.full>div>*{animation:show 1.2s ease both}
+.full>div>:nth-child(1){animation-delay:1.5s}
+.full>div>:nth-child(2){animation-delay:2.7s}
+.full>div>:nth-child(3){animation-delay:3.9s}
+.full>div>:nth-child(4){animation-delay:5.1s}
+.full>div>:nth-child(5){animation-delay:6.3s}
+.full~#sky span{color:#fff!important}
+.holly{position:fixed;top:6px;left:0;width:128px;pointer-events:none;filter:drop-shadow(0 6px 5px #0008)}
+.tree{position:fixed;bottom:12px;right:4px;width:118px;pointer-events:none;filter:drop-shadow(0 5px 5px #0005)}
+.full>div>.holly{position:absolute;top:-52px;left:-36px;width:118px;animation:none}
+.full>div>.tree{position:absolute;bottom:-40px;right:-30px;width:110px;animation:none}
+.signature{position:absolute;bottom:28px;left:24px;width:155px;height:auto;pointer-events:none;transform:rotate(-5deg);filter:drop-shadow(0 1px 1px rgba(107,15,31,.2))}
+.signature path{fill:none;stroke:#6b0f1f;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:drawSig 1.6s ease 6.3s forwards}
+.signature path.sig-underline{stroke-dasharray:180;stroke-dashoffset:180;animation:drawSig .7s ease 7.6s forwards}
+@keyframes drawSig{to{stroke-dashoffset:0}}
+@keyframes zoom{from{transform:scale(.2);opacity:0;border-radius:40px}}
+@keyframes show{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
+@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}}
+/* Floating Pill Music Player */
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.full{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+.music-bar{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:20;width:min(460px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:8px 12px 8px 14px;border-radius:999px;background:rgba(248,238,218,.96);border:1.5px solid #c9a45c;box-shadow:0 10px 28px rgba(0,0,0,.48),0 0 0 1px rgba(255,243,207,.35) inset;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#4a1a14;box-sizing:border-box;direction:rtl}
+.vinyl{position:relative;width:44px;height:44px;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,#1e0f12 0,#1e0f12 2px,#2e171b 3px,#160b0d 4px);border:2px solid #c9a45c;box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center;animation:spinVinyl 5s linear infinite;animation-play-state:paused}
+.vinyl::before{content:'';width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b3132b,#5c0312);border:1.5px solid #f3d98d}
+.vinyl::after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:#f8eeda}
+.music-bar.playing .vinyl{animation-play-state:running}
+@keyframes spinVinyl{to{transform:rotate(360deg)}}
+.m-controls{display:flex;align-items:center;gap:5px;flex:none}
+.m-btn{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(201,164,92,.7);background:rgba(255,250,240,.85);color:#6b0f1f;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s}
+.m-btn:hover{background:#f3e4c3;transform:scale(1.06)}
+.m-btn svg{width:12px;height:12px;fill:currentColor}
+.m-play{width:38px;height:38px;border:none;color:#fff7e8;background:linear-gradient(135deg,#b3132b,#7a0b1c 60%,#5c0312);box-shadow:0 4px 12px rgba(139,15,35,.45),0 0 0 2px rgba(201,164,92,.55)}
+.m-play:hover{background:linear-gradient(135deg,#c91a34,#8d0e22 60%,#6b0516)}
+.m-play svg{width:15px;height:15px}
+.m-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:right}
+.m-titles{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+.m-title{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:1.05rem;line-height:1.15;color:#6b0f1f;overflow:hidden;text-overflow:ellipsis}
+.m-artist{font-size:.75rem;color:#7a4f38;opacity:.9;white-space:nowrap}
+.m-progress{position:relative;height:4px;border-radius:99px;background:rgba(107,15,31,.16);cursor:pointer;overflow:hidden;margin-top:2px}
+.m-progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#c9a45c,#8d0b1f)}
+.m-times{display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:.66rem;color:#7a4f38;direction:ltr;line-height:1}
+.m-side{display:flex;align-items:center;gap:6px;flex:none}
+.m-wave{display:flex;align-items:center;gap:2px;height:20px}
+.m-wave i{display:block;width:2.5px;height:6px;border-radius:99px;background:linear-gradient(to top,#6b0f1f,#c9a45c);transform-origin:center;animation:eq 1s ease-in-out infinite alternate;animation-play-state:paused}
+.m-wave i:nth-child(2){height:14px;animation-delay:.18s}
+.m-wave i:nth-child(3){height:9px;animation-delay:.36s}
+.m-wave i:nth-child(4){height:16px;animation-delay:.12s}
+.m-wave i:nth-child(5){height:7px;animation-delay:.28s}
+.music-bar.playing .m-wave i{animation-play-state:running}
+@keyframes eq{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+.m-meta{display:flex;flex-direction:column;align-items:center;gap:2px}
+.m-track{font-family:system-ui,-apple-system,sans-serif;font-size:.62rem;color:#7a4f38;direction:ltr;line-height:1;white-space:nowrap}
+.m-attach{display:flex;align-items:center;gap:4px}
+.m-icon-btn{width:20px;height:20px;padding:0;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(255,250,240,.85);color:#6b0f1f;display:grid;place-items:center;cursor:pointer;text-decoration:none;font-size:.7rem;line-height:1}
+.m-icon-btn:hover{background:#f3e4c3}
+@media(max-width:420px){.music-bar{gap:7px;padding:7px 9px 7px 11px}.vinyl{width:38px;height:38px}.m-play{width:34px;height:34px}.m-btn{width:25px;height:25px}.m-artist{display:none}}
+@media(prefers-reduced-motion:reduce){.vinyl,.m-wave i{animation:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<h1 dir="ltr" style="font:700 2.3rem 'Dancing Script',cursive;color:#ffc2d4">To my fav person ♥</h1>
+<div class="stage">
+  <span class="back"></span>
+  <div class="letter">
+    <h2>my fav person</h2>
+    <p>كل سنة وانتي طيبة يا أحلى حاجة في يومي،</p>
+    <p>ضحكتك بتفرق معايا جدًا، ونفسي السنة الجديدة تبقى كلها أيام حلوة ليكي.</p>
+    <p>مبسوط إنك في حياتي ❤️</p>
+    <svg class="signature" viewBox="0 0 210 85" aria-label="Malik">
+      <!-- Handwritten cursive scribble for "Malik" -->
+      <path stroke-width="3.2" d="M16 62 C20 38, 28 16, 33 18 C36 20, 34 45, 38 48 C42 50, 52 24, 58 24 C63 24, 56 54, 62 56 C67 57, 74 44, 80 42 C85 40, 88 47, 86 52 C84 56, 78 55, 78 49 C78 43, 86 41, 89 48 C91 53, 95 54, 100 46 C106 36, 114 14, 118 14 C121 14, 106 49, 112 54 C116 57, 123 47, 127 42 C129 40, 125 53, 130 54 C134 55, 141 44, 145 36 C150 25, 156 12, 158 14 C159 17, 144 48, 148 54 C150 57, 155 47, 162 42 C167 39, 168 44, 162 47 C157 49, 162 54, 174 51 C182 49, 190 45, 194 42"/>
+      <!-- Dot on the "i" -->
+      <path stroke-width="3.4" d="M132 28 C133 27, 134 26, 135 26"/>
+      <!-- Casual underline flourish -->
+      <path class="sig-underline" stroke-width="2.1" d="M18 72 C62 66, 128 63, 192 61 C198 61, 196 63, 184 65"/>
+    </svg>
+  </div>
+  <span class="front"></span>
+  <span class="flap"></span>
+  <span class="seal" aria-hidden="true">♥</span>
+  <span class="hny">Happy New Year</span>
+  <span class="snowcap"></span>
+</div>
+<div class="lock" id="lock">
+  <input id="pw" type="password" placeholder="كلمة السر" aria-label="كلمة السر" autocomplete="off">
+  <button id="go">افتحي</button>
+</div>
+<div id="msg" role="status"></div>
+<div>
+  <div id="label">فاضل على السنة الجديدة</div>
+  <div id="count"></div>
+</div>
+<div class="music-bar" id="musicBar" aria-label="مشغل الأغنية">
+  <div class="vinyl" aria-hidden="true"></div>
+  <div class="m-controls">
+    <button class="m-btn" id="mPrev" type="button" title="إعادة من الأول" aria-label="السابق">
+      <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+    </button>
+    <button class="m-btn m-play" id="mPlay" type="button" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">
+      <svg id="mPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="m-btn" id="mNext" type="button" title="التالي" aria-label="التالي">
+      <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zm-10 0l8.5 6L6 18z"/></svg>
+    </button>
+  </div>
+  <div class="m-info">
+    <div class="m-titles">
+      <span class="m-title">باين حبيت</span>
+      <span class="m-artist">عمرو دياب</span>
+    </div>
+    <div class="m-progress" id="mProgress" role="slider" aria-label="شريط التقدم" aria-valuemin="0" aria-valuemax="188" aria-valuenow="0">
+      <div class="m-progress-fill" id="mFill"></div>
+    </div>
+    <div class="m-times">
+      <span id="mCur">0:00</span>
+      <span id="mDur">3:08</span>
+    </div>
+  </div>
+  <div class="m-side">
+    <div class="m-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="m-meta">
+      <span class="m-track">1 / 1</span>
+      <div class="m-attach">
+        <button class="m-icon-btn" id="mPick" type="button" title="اختيار ملف MP3 من جهازك" aria-label="اختيار ملف صوتي">♪</button>
+        <a class="m-icon-btn" href="https://www.youtube.com/results?search_query=%D8%B9%D9%85%D8%B1%D9%88+%D8%AF%D9%8A%D8%A7%D8%A8+%D8%A8%D8%A7%D9%8A%D9%86+%D8%AD%D8%A8%D9%8A%D8%AA" target="_blank" rel="noopener" title="افتح الأغنية على يوتيوب" aria-label="فتح على يوتيوب">↗</a>
+      </div>
+    </div>
+  </div>
+  <input id="mFile" type="file" accept="audio/*" hidden>
+  <audio id="mAudio" src="bayen_habeet.mp3" preload="auto"></audio>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const target = new Date(2027, 0, 1).getTime();
+
+// Falling hearts and snowflakes
+for (let i = 0; i < 55; i++) {
+  const s = document.createElement('span');
+  const heart = i % 3 === 0;
+  s.textContent = heart ? '♥' : '❄';
+  s.style.cssText = `left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;color:${heart?'#ff8fab':'#fff'};opacity:${.35+Math.random()*.5};animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;
+  $('sky').append(s);
+}
+
+// Countdown timer
+function tick() {
+  const d = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+  const p = n => String(n).padStart(2, '0');
+  if (!d) {
+    $('label').textContent = 'كل سنة وانتي طيبة 🎉';
+    $('count').textContent = '2027';
+    return;
+  }
+  const days = Math.floor(d / 86400);
+  $('count').textContent = (days ? days + 'd ' : '') + [Math.floor(d / 3600) % 24, Math.floor(d / 60) % 60, d % 60].map(p).join(':');
+}
+tick();
+setInterval(tick, 1000);
+
+// Generate canvas Christmas tree, lace border, and holly SVG
+function decor() {
+  const c = document.createElement('canvas');
+  c.width = 300;
+  c.height = 400;
+  const g = c.getContext('2d');
+  const R = Math.random;
+
+  function ball(x, y, r, col) {
+    const q = g.createRadialGradient(x - r / 3, y - r / 3, 1, x, y, r);
+    q.addColorStop(0, '#fff');
+    q.addColorStop(.3, col);
+    q.addColorStop(1, '#210');
+    g.fillStyle = q;
+    g.beginPath();
+    g.arc(x, y, r, 0, 7);
+    g.fill();
+  }
+
+  g.fillStyle = '#4a2c14';
+  g.fillRect(136, 340, 28, 55);
+  for (let i = 0; i < 2800; i++) {
+    const t = i / 2800;
+    const w = 6 + t * 125 * (.7 + .3 * ((t * 7) % 1));
+    const s = R() * 2 - 1;
+    const x = 150 + s * w;
+    const y = 45 + t * 310 + R() * 12;
+    g.strokeStyle = `hsl(${130+R()*25},${40+R()*25}%,${10+R()*22}%)`;
+    g.lineWidth = 1.4;
+    g.beginPath();
+    for (let k = 0; k < 5; k++) {
+      g.moveTo(x, y);
+      g.lineTo(x + s * 7 + R() * 12 - 6, y + R() * 13 - 3);
+    }
+    g.stroke();
+  }
+  for (let i = 0; i < 60; i++) {
+    const t = .1 + R() * .88;
+    const x = 150 + (R() * 2 - 1) * t * 110;
+    const y = 50 + t * 305;
+    i < 28 ? ball(x, y, 7, ['#c1121f', '#d4a017', '#b8c4d6'][i % 3]) : ball(x, y, 3, '#ffd86b');
+  }
+
+  g.fillStyle = '#ffe27a';
+  g.shadowColor = '#fff1a8';
+  g.shadowBlur = 18;
+  g.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5 - Math.PI / 2;
+    const r = i % 2 ? 11 : 28;
+    g.lineTo(150 + r * Math.cos(a), 42 + r * Math.sin(a));
+  }
+  g.fill();
+
+  let l = '<rect x="26" y="26" width="98" height="98" fill="#f0e0bd"/>';
+  for (let i = 0; i < 8; i++) {
+    const t = 22 + i * 15.1;
+    for (const [x, y] of [[t, 16], [t, 134], [16, t], [134, t]]) {
+      l += `<circle cx="${x}" cy="${y}" r="12" fill="#f7edd6" stroke="#cbb68a"/><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#bda577" stroke-width="1.6" stroke-dasharray="2 2.5"/><circle cx="${x}" cy="${y}" r="2.5" fill="#8a6a48"/>`;
+    }
+  }
+  l += '<rect x="26" y="26" width="98" height="98" fill="#f0e0bd" stroke="#c9b283" stroke-width="3" stroke-dasharray="1 4" stroke-linecap="round"/>';
+  const lace = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150">' + l + '</svg>')}")`;
+  document.documentElement.style.setProperty('--lace', lace);
+
+  const leaf = 'M0 0Q10 -6 12 -20Q22 -14 30 -28Q38 -18 52 -24Q52 -12 70 0Q52 10 52 24Q38 18 30 28Q22 14 12 20Q10 6 0 0Z';
+  let h = '<defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4f7a3a"/><stop offset=".5" stop-color="#1f4a22"/><stop offset="1" stop-color="#0b2410"/></linearGradient><radialGradient id="br" cx=".35" cy=".3"><stop stop-color="#ff9a8a"/><stop offset=".35" stop-color="#c3121c"/><stop offset="1" stop-color="#4a0006"/></radialGradient></defs><path d="M58 62Q40 90 36 122" stroke="#4a2a14" stroke-width="4" fill="none"/>';
+  for (const r of [-100, 15, 165]) {
+    h += `<g transform="translate(60 60) rotate(${r})"><path d="${leaf}" fill="url(#lf)" stroke="#8aa865" stroke-width=".7"/><path d="M2 0H62M18 0l10-12M18 0l10 12M36 0l10-12M36 0l10 12" stroke="#9dbb78" stroke-width=".8" fill="none" opacity=".7"/></g>`;
+  }
+  for (const [x, y] of [[54, 56], [68, 58], [60, 68], [73, 70], [50, 69]]) {
+    h += `<circle cx="${x}" cy="${y}" r="7.5" fill="url(#br)"/>`;
+  }
+
+  g.shadowBlur = 0;
+  const pot = g.createLinearGradient(115, 0, 185, 0);
+  pot.addColorStop(0, '#3d030b');
+  pot.addColorStop(.4, '#a3152a');
+  pot.addColorStop(1, '#3d030b');
+  g.fillStyle = pot;
+  g.fillRect(118, 366, 64, 34);
+
+  return `<svg class="holly" viewBox="0 0 135 130" aria-hidden="true">${h}</svg><img class="tree" alt="" src="${c.toDataURL()}">`;
+}
+
+// Open envelope and reveal letter
+function openLetter() {
+  const v = $('pw').value.trim().toLowerCase();
+  const test = v === 'fm';
+  if (!test && v !== 'love') {
+    $('msg').textContent = 'كلمة السر غلط، جربي تاني';
+    return;
+  }
+  if (!test && Date.now() < target) {
+    $('msg').textContent = 'Come back on 31st December at 12 midnight 💌';
+    return;
+  }
+  document.querySelector('.stage').classList.add('open');
+  $('lock').hidden = true;
+  $('lock').style.display = 'none';
+  $('msg').textContent = '';
+  // Start music automatically on user unlock gesture (bypasses browser autoplay restrictions)
+  if (window.startLoveSong) window.startLoveSong();
+  setTimeout(() => {
+    const f = document.createElement('div');
+    f.className = 'full';
+    f.innerHTML = '<div>' + document.querySelector('.letter').innerHTML + '</div>' + decor();
+    const paper = f.querySelector('div');
+    paper.append(f.querySelector('.holly'), f.querySelector('.tree'));
+    document.body.prepend(f);
+  }, 1400);
+}
+
+$('go').onclick = openLetter;
+$('pw').onkeydown = e => {
+  if (e.key === 'Enter') openLetter();
+};
+
+// Pill Music Player logic (auto-loads bayen_habeet.mp3 with visual/local MP3 fallback)
+(function initMusicPlayer() {
+  const bar = $('musicBar');
+  const playBtn = $('mPlay');
+  const playIcon = $('mPlayIcon');
+  const prevBtn = $('mPrev');
+  const nextBtn = $('mNext');
+  const progress = $('mProgress');
+  const fill = $('mFill');
+  const curEl = $('mCur');
+  const durEl = $('mDur');
+  const pickBtn = $('mPick');
+  const fileInput = $('mFile');
+  const audio = $('mAudio');
+
+  const PLAY_SVG = '<path d="M8 5v14l11-7z"/>';
+  const PAUSE_SVG = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+
+  let hasAudio = true;
+  let playing = false;
+  let fakeTime = 0;
+  let fakeDur = 188; // 3:08 fallback duration
+  let timer = null;
+
+  const fmt = s => {
+    s = Math.max(0, Math.floor(s || 0));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  };
+
+  function updateUI(t, d) {
+    const pct = d > 0 ? Math.min(100, (t / d) * 100) : 0;
+    fill.style.width = pct + '%';
+    curEl.textContent = fmt(t);
+    durEl.textContent = fmt(d);
+    progress.setAttribute('aria-valuemax', Math.floor(d || 0));
+    progress.setAttribute('aria-valuenow', Math.floor(t || 0));
+  }
+
+  function startFakeTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      fakeTime += 1;
+      if (fakeTime >= fakeDur) fakeTime = 0;
+      updateUI(fakeTime, fakeDur);
+    }, 1000);
+  }
+
+  function setPlaying(state) {
+    playing = state;
+    bar.classList.toggle('playing', state);
+    playIcon.innerHTML = state ? PAUSE_SVG : PLAY_SVG;
+    if (hasAudio) {
+      if (state) {
+        clearInterval(timer);
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            // If bayen_habeet.mp3 is missing or fails to decode, keep the player animated cleanly
+            hasAudio = false;
+            startFakeTimer();
+          });
+        }
+      } else {
+        audio.pause();
+      }
+      return;
+    }
+    clearInterval(timer);
+    if (state) startFakeTimer();
+  }
+
+  // Expose helper so opening the envelope starts the song immediately inside the click gesture
+  window.startLoveSong = () => {
+    if (!playing) setPlaying(true);
+  };
+
+  audio.addEventListener('loadedmetadata', () => {
+    hasAudio = true;
+    updateUI(audio.currentTime || 0, audio.duration || fakeDur);
+  });
+  audio.addEventListener('error', () => {
+    hasAudio = false;
+    if (playing) startFakeTimer();
+  });
+
+  playBtn.onclick = () => setPlaying(!playing);
+
+  prevBtn.onclick = () => {
+    if (hasAudio) {
+      audio.currentTime = 0;
+      updateUI(0, audio.duration || fakeDur);
+    } else {
+      fakeTime = 0;
+      updateUI(fakeTime, fakeDur);
+    }
+  };
+
+  nextBtn.onclick = () => {
+    if (hasAudio) {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+      updateUI(audio.currentTime, audio.duration || fakeDur);
+    } else {
+      fakeTime = Math.min(fakeDur, fakeTime + 15);
+      updateUI(fakeTime, fakeDur);
+    }
+  };
+
+  progress.onclick = e => {
+    const rect = progress.getBoundingClientRect();
+    // Account for RTL layout direction on progress bar click
+    const ratio = Math.max(0, Math.min(1, (rect.right - e.clientX) / rect.width));
+    if (hasAudio && audio.duration) {
+      audio.currentTime = ratio * audio.duration;
+      updateUI(audio.currentTime, audio.duration);
+    } else {
+      fakeTime = ratio * fakeDur;
+      updateUI(fakeTime, fakeDur);
+    }
+  };
+
+  pickBtn.onclick = () => fileInput.click();
+  fileInput.onchange = () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    clearInterval(timer);
+    audio.src = URL.createObjectURL(file);
+    hasAudio = true;
+    audio.onloadedmetadata = () => {
+      updateUI(0, audio.duration || fakeDur);
+      setPlaying(true);
+    };
+  };
+
+  audio.ontimeupdate = () => {
+    if (hasAudio) updateUI(audio.currentTime, audio.duration || fakeDur);
+  };
+  audio.onended = () => setPlaying(false);
+})();
+</script>
+</body>
+</html>
