@@ -47,9 +47,11 @@ button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);curso
 .count-units{display:flex;justify-content:center;gap:14px;margin-top:4px;font-family:'Aref Ruqaa',serif;font-size:.85rem;color:#e6c582;opacity:.9}
 
 .full{position:fixed;inset:0;z-index:9;overflow:auto;background:radial-gradient(circle,#5c0d18,#24040a);color:#3d2505;display:flex;flex-direction:column;padding:calc(30px + env(safe-area-inset-top,0px)) 6px 130px;box-sizing:border-box;font-size:1.3rem;line-height:2;animation:zoom 1s cubic-bezier(.2,.8,.2,1) both}
-.full>div{position:relative;width:100%;max-width:34rem;min-height:100%;margin:0 auto;box-sizing:border-box;border:34px solid transparent;border-image:var(--lace) 34 round;background:#f0e0bd padding-box;color:#4a1a14;padding:30px 8px 110px;filter:drop-shadow(0 12px 14px #000a);flex:none}
+.full>div{position:relative;width:100%;max-width:34rem;min-height:100%;margin:0 auto;box-sizing:border-box;border:34px solid transparent;border-image:var(--lace) 34 round;background:#f0e0bd padding-box;color:#4a1a14;padding:30px 14px 135px;filter:drop-shadow(0 12px 14px #000a);flex:none;transition:opacity .35s ease,transform .35s ease}
+.full>div.page-swap{opacity:0;transform:translateY(12px)}
 .full p{margin:0 0 .5em}
 .full h2{margin:0 0 .5em;font:700 2.6rem 'Dancing Script',cursive;direction:ltr;color:#6b0f1f}
+.full h2.ar-title{font-family:'Aref Ruqaa',serif;direction:rtl;font-size:2.1rem;color:#6b0f1f;margin-bottom:.75em}
 .full>div>*{animation:show 1.2s ease both}
 .full>div>:nth-child(1){animation-delay:1.5s}
 .full>div>:nth-child(2){animation-delay:2.7s}
@@ -64,10 +66,44 @@ button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);curso
 .signature{position:absolute;bottom:28px;left:24px;width:155px;height:auto;pointer-events:none;transform:rotate(-5deg);filter:drop-shadow(0 1px 1px rgba(107,15,31,.2))}
 .signature path{fill:none;stroke:#6b0f1f;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:drawSig 1.6s ease 6.3s forwards}
 .signature path.sig-underline{stroke-dasharray:180;stroke-dashoffset:180;animation:drawSig .7s ease 7.6s forwards}
+
+/* Show more arrow button */
+.show-more-wrap{display:flex;justify-content:center;margin-top:26px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .7s ease,transform .7s ease}
+.show-more-wrap.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.show-more-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#8d0b1f,#5c0312);color:#fff2cc;border:1.5px solid #c9a45c;box-shadow:0 8px 18px rgba(0,0,0,.35);font-family:'Aref Ruqaa',serif;font-size:1.15rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.show-more-btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(0,0,0,.45)}
+.show-more-arrow{display:inline-block;font-size:1.25rem;animation:arrowBounce 1.4s ease-in-out infinite}
+@keyframes arrowBounce{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+
+/* Page 2: Elapsed counter from 29/11/2026 */
+.since-card{margin:16px auto 12px;padding:18px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(107,15,31,.92),rgba(48,4,12,.96));border:1.5px solid #c9a45c;color:#fff2cc;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.since-sub{font-size:1.05rem;color:#f7e3a6;margin-bottom:8px}
+.since-clock{direction:ltr;font-family:'Dancing Script',cursive;font-size:2.5rem;font-weight:700;line-height:1.15;color:#ffe69b}
+.since-units{display:flex;justify-content:center;gap:18px;margin-top:4px;font-size:.92rem;color:#e6c582}
+.since-days{margin-top:10px;font-size:1.1rem;color:#ffd6e0}
+
+/* Page 3: Timeline cards with seals & snowcaps */
+.timeline{position:relative;display:flex;flex-direction:column;gap:20px;margin:18px 0 8px;padding-right:28px;text-align:right}
+.timeline::before{content:'';position:absolute;top:16px;bottom:16px;right:10px;width:2px;background:linear-gradient(to bottom,#c9a45c,#7a0b1c,#c9a45c)}
+.mem-card{position:relative;background:linear-gradient(145deg,#fbf2dc,#ebd5a5);border:1.5px solid #c9a45c;border-radius:12px;padding:20px 16px 14px;box-shadow:0 8px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.mem-card.shown{opacity:1;transform:translateY(0)}
+.mem-card::before{content:'♥';position:absolute;right:-28px;top:24px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;color:#f3d98d;background:radial-gradient(circle at 35% 30%,#b3132b,#5c0312);box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 2px #8d0b1f}
+.mem-snow{position:absolute;top:-11px;left:-4px;right:-4px;height:24px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 26' preserveAspectRatio='none'%3E%3Cpath fill='%23fff8f8' d='M0 10C14 2 32 13 52 7C72 1 92 14 116 6C138 0 156 12 178 6C202 0 222 14 246 7C270 1 294 12 320 6V2H0Z'/%3E%3Cpath fill='%23f2f7ff' d='M48 8h6v10c0 3-5 3-5 0zM152 8h5v13c0 3-5 3-5 0zM242 9h5v8c0 3-5 3-5 0z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))}
+.mem-text{font-size:1.2rem;color:#4a1a14;margin:0 0 6px}
+.mem-date{direction:ltr;text-align:left;font-family:'Dancing Script',cursive;font-size:1.35rem;font-weight:700;color:#7a0b1c}
+.mem-wish{margin-top:16px;font-size:1.2rem;color:#6b0f1f;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.mem-wish.shown{opacity:1;transform:translateY(0)}
+
+/* Page 4: Final word */
+.final-wrap{padding:36px 10px 24px;text-align:center}
+.final-word{font-family:'Aref Ruqaa',serif;font-size:3.3rem;font-weight:700;color:#6b0f1f;text-shadow:0 4px 16px rgba(107,15,31,.22);margin:14px 0}
+.final-heart{font-size:2.4rem;color:#b3132b;display:inline-block;animation:pulseHeart 1.6s ease-in-out infinite}
+@keyframes pulseHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
 @keyframes drawSig{to{stroke-dashoffset:0}}
 @keyframes zoom{from{transform:scale(.2);opacity:0;border-radius:40px}}
 @keyframes show{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
-@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}.mem-card,.mem-wish,.show-more-wrap{opacity:1;transform:none}}
 /* Floating Pill Music Player */
 body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .full{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
@@ -188,6 +224,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 <script>
 const $ = id => document.getElementById(id);
 const target = new Date(2027, 0, 1).getTime();
+const sinceStart = new Date(2026, 10, 29, 0, 0, 0).getTime();
 
 // Falling hearts and snowflakes
 for (let i = 0; i < 55; i++) {
@@ -399,6 +436,152 @@ function decor() {
   return `<svg class="holly" viewBox="0 0 135 130" aria-hidden="true">${h}</svg><img class="tree" alt="" src="${c.toDataURL()}">`;
 }
 
+// Multi-page letter controller
+let sinceTimer = null;
+let timelineObserver = null;
+
+function formatElapsed(ms) {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const days = Math.floor(totalSec / 86400);
+  const totalHours = Math.floor(totalSec / 3600);
+  const mins = Math.floor(totalSec / 60) % 60;
+  const secs = totalSec % 60;
+  const p = n => String(n).padStart(2, '0');
+  return {
+    clock: `${p(totalHours)}:${p(mins)}:${p(secs)}`,
+    daysText: `يعني ${days} يوم و${Math.floor(totalSec / 3600) % 24} ساعة من 29/11/2026`
+  };
+}
+
+function makeShowMore(text, onClick) {
+  const wrap = document.createElement('div');
+  wrap.className = 'show-more-wrap';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'show-more-btn';
+  btn.innerHTML = `<span>${text}</span><span class="show-more-arrow" aria-hidden="true">←</span>`;
+  btn.onclick = onClick;
+  wrap.append(btn);
+  return { wrap, reveal: () => wrap.classList.add('visible') };
+}
+
+function renderLetterPage(container, holly, tree, pageIndex) {
+  clearInterval(sinceTimer);
+  if (timelineObserver) {
+    timelineObserver.disconnect();
+    timelineObserver = null;
+  }
+
+  const paper = container.querySelector('div');
+  paper.classList.add('page-swap');
+
+  setTimeout(() => {
+    paper.innerHTML = '';
+
+    if (pageIndex === 1) {
+      paper.innerHTML = document.querySelector('.letter').innerHTML;
+      const next = makeShowMore('Show more', () => renderLetterPage(container, holly, tree, 2));
+      paper.append(next.wrap, holly, tree);
+      setTimeout(next.reveal, 8400);
+    } else if (pageIndex === 2) {
+      paper.innerHTML = `
+        <h2 class="ar-title">بقالنا قد إيه</h2>
+        <div class="since-card">
+          <div class="since-sub">العد شغال من يوم 29 / 11 / 2026</div>
+          <div class="since-clock" id="sinceClock">00:00:00</div>
+          <div class="since-units"><span>ساعات</span><span>دقائق</span><span>ثواني</span></div>
+          <div class="since-days" id="sinceDays"></div>
+        </div>
+      `;
+      const updateSince = () => {
+        const info = formatElapsed(Date.now() - sinceStart);
+        const cEl = $('sinceClock');
+        const dEl = $('sinceDays');
+        if (cEl) cEl.textContent = info.clock;
+        if (dEl) dEl.textContent = info.daysText;
+      };
+      updateSince();
+      sinceTimer = setInterval(updateSince, 1000);
+
+      const next = makeShowMore('Show more', () => renderLetterPage(container, holly, tree, 3));
+      paper.append(next.wrap, holly, tree);
+      setTimeout(next.reveal, 1200);
+    } else if (pageIndex === 3) {
+      const memories = [
+        { date: '29 May 2026', text: '29/4/2026 — اول مرة لعبنا ببجي', rawDate: '29/4/2026', label: 'اول مرة لعبنا ببجي' },
+        { date: '27 May 2026', text: 'اول يوم اتكلمنا', rawDate: '27/5/2026' },
+        { date: '29 Nov 2026', text: 'رجعنا نتكلم تاني', rawDate: '29/11/2026' },
+        { date: '2 Dec 2026', text: 'اول مرة قولتي بحبك', rawDate: '2/12/2026' }
+      ];
+      memories[0].text = 'اول مرة لعبنا ببجي';
+      memories[0].rawDate = '29/4/2026';
+
+      const cardsHtml = memories.map(m => `
+        <div class="mem-card">
+          <span class="mem-snow" aria-hidden="true"></span>
+          <p class="mem-text">${m.text}</p>
+          <div class="mem-date">— ${m.rawDate}</div>
+        </div>
+      `).join('');
+
+      paper.innerHTML = `
+        <h2 class="ar-title">تواريخ مش هنساها</h2>
+        <div class="timeline">${cardsHtml}</div>
+        <p class="mem-wish" id="memWish">وإن شاء الله نفضل نتكلم على طول</p>
+      `;
+
+      const next = makeShowMore('Show more', () => renderLetterPage(container, holly, tree, 4));
+      paper.append(next.wrap, holly, tree);
+
+      const cards = Array.from(paper.querySelectorAll('.mem-card'));
+      const wish = paper.querySelector('#memWish');
+      const revealAllSequentially = () => {
+        cards.forEach((card, idx) => {
+          setTimeout(() => card.classList.add('shown'), idx * 550);
+        });
+        setTimeout(() => {
+          if (wish) wish.classList.add('shown');
+          next.reveal();
+        }, cards.length * 550 + 450);
+      };
+
+      if ('IntersectionObserver' in window) {
+        let revealed = false;
+        timelineObserver = new IntersectionObserver(entries => {
+          if (!revealed && entries.some(e => e.isIntersecting)) {
+            revealed = true;
+            revealAllSequentially();
+            timelineObserver.disconnect();
+          }
+        }, { root: container, threshold: 0.15 });
+        timelineObserver.observe(cards[0]);
+        setTimeout(() => {
+          if (!revealed) {
+            revealed = true;
+            revealAllSequentially();
+          }
+        }, 700);
+      } else {
+        revealAllSequentially();
+      }
+    } else if (pageIndex === 4) {
+      paper.innerHTML = `
+        <div class="final-wrap">
+          <h2 class="ar-title">كلمة أخيرة</h2>
+          <div class="final-word">بحبك</div>
+          <div class="final-heart" aria-hidden="true">♥</div>
+        </div>
+      `;
+      const backToFirst = makeShowMore('رجوع لأول ورقة', () => renderLetterPage(container, holly, tree, 1));
+      paper.append(backToFirst.wrap, holly, tree);
+      setTimeout(backToFirst.reveal, 700);
+    }
+
+    container.scrollTop = 0;
+    requestAnimationFrame(() => paper.classList.remove('page-swap'));
+  }, 220);
+}
+
 // Open envelope and reveal letter
 function openLetter() {
   const v = $('pw').value.trim().toLowerCase();
@@ -419,9 +602,10 @@ function openLetter() {
   setTimeout(() => {
     const f = document.createElement('div');
     f.className = 'full';
-    f.innerHTML = '<div>' + document.querySelector('.letter').innerHTML + '</div>' + decor();
-    const paper = f.querySelector('div');
-    paper.append(f.querySelector('.holly'), f.querySelector('.tree'));
+    f.innerHTML = '<div></div>' + decor();
+    const holly = f.querySelector('.holly');
+    const tree = f.querySelector('.tree');
+    renderLetterPage(f, holly, tree, 1);
     document.body.prepend(f);
   }, 1400);
 }
