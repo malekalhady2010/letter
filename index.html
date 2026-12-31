@@ -13,6 +13,7 @@ body{margin:0;min-height:100vh;background:url("data:image/svg+xml,%3Csvg xmlns='
 h1{margin:0;font-size:2rem}
 #sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
 #sky span{position:absolute;top:-30px;animation:fall linear infinite}
+#fireworks{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:8}
 @keyframes fall{to{transform:translate(30px,110vh) rotate(180deg)}}
 .stage{position:relative;width:min(320px,86vw);height:220px;margin-top:150px;filter:drop-shadow(0 18px 24px #0009)}
 .back,.front,.flap{position:absolute;inset:0}
@@ -38,114 +39,12 @@ input{width:160px;text-align:center;background:var(--paper);color:var(--ink)}
 button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);cursor:pointer}
 #msg{min-height:1.8em;font-size:1.3rem}
 
-/* Redesigned Vintage Burgundy & Gold Countdown */
-.countdown-wrap{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-  padding:14px 20px 16px;
-  margin-top:2px;
-  min-width:min(320px,88vw);
-  border-radius:22px;
-  background:rgba(42,3,9,0.55);
-  border:1px solid rgba(243,217,141,0.45);
-  box-shadow:0 12px 28px rgba(0,0,0,0.42),inset 0 0 18px rgba(247,227,166,0.12);
-  backdrop-filter:blur(6px);
-  -webkit-backdrop-filter:blur(6px);
-}
-#label{
-  font-family:'Aref Ruqaa',serif;
-  font-size:1.18rem;
-  color:#f7e3a6;
-  letter-spacing:.3px;
-  text-shadow:0 2px 10px rgba(247,227,166,0.3);
-}
-#label.is-celebrating{
-  font-family:'Dancing Script',cursive;
-  font-weight:700;
-  font-size:2.05rem;
-  direction:ltr;
-  letter-spacing:.6px;
-  background:linear-gradient(180deg,#fff7d6 0%,#f7e3a6 55%,#d9a841 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 0 12px rgba(247,227,166,0.55));
-}
-#count{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  direction:ltr;
-  font-variant-numeric:tabular-nums;
-}
-.cd-tile{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  min-width:58px;
-  padding:8px 10px 6px;
-  border-radius:16px 16px 12px 12px;
-  background:linear-gradient(160deg,rgba(122,11,28,0.55),rgba(42,3,9,0.78));
-  border:1px solid rgba(243,217,141,0.38);
-  box-shadow:0 6px 14px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,240,200,0.22);
-}
-.cd-num{
-  font-family:'Dancing Script',cursive;
-  font-weight:700;
-  font-size:1.9rem;
-  line-height:1.05;
-  font-variant-numeric:tabular-nums;
-  background:linear-gradient(180deg,#fff3c4 0%,#f7e3a6 45%,#d9a841 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 2px 6px rgba(217,168,65,0.35));
-}
-.cd-unit{
-  font-family:'Aref Ruqaa',serif;
-  font-size:.82rem;
-  color:rgba(255,240,243,0.88);
-  margin-top:2px;
-  line-height:1.2;
-}
-.cd-sep{
-  font-family:'Dancing Script',cursive;
-  font-size:1.7rem;
-  color:#f3d98d;
-  opacity:.85;
-  transform:translateY(-8px);
-  user-select:none;
-}
-.cd-year{
-  font-family:'Dancing Script',cursive;
-  font-weight:700;
-  font-size:3rem;
-  line-height:1.1;
-  background:linear-gradient(180deg,#fff7d6 0%,#ffd86b 50%,#c49a45 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 0 16px rgba(255,216,107,0.6));
-  animation:yearGlow 1.8s ease-in-out infinite alternate;
-}
-@keyframes yearGlow{
-  from{filter:drop-shadow(0 0 10px rgba(255,216,107,0.45))}
-  to{filter:drop-shadow(0 0 24px rgba(255,216,107,0.85))}
-}
-#fireworksCanvas{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:15;
-  display:none;
-}
+/* Burgundy & Gold Countdown Card */
+.countdown-box{width:min(360px,90vw);padding:14px 18px 16px;border-radius:20px;background:linear-gradient(160deg,rgba(110,12,27,.86),rgba(48,4,12,.92));border:1.5px solid rgba(227,185,103,.65);box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,235,186,.18);backdrop-filter:blur(8px)}
+#label{font-size:1.25rem;color:#f7e3a6;margin-bottom:8px}
+#label.celebrate{font-family:'Dancing Script',cursive;font-size:2.2rem;font-weight:700;direction:ltr;color:#ffe69b;text-shadow:0 2px 12px rgba(243,217,141,.45)}
+#count{direction:ltr;font-family:'Dancing Script',cursive;font-weight:700;font-size:2.35rem;line-height:1.15;color:#fff2cc;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.count-units{display:flex;justify-content:center;gap:14px;margin-top:4px;font-family:'Aref Ruqaa',serif;font-size:.85rem;color:#e6c582;opacity:.9}
 
 .full{position:fixed;inset:0;z-index:9;overflow:auto;background:radial-gradient(circle,#5c0d18,#24040a);color:#3d2505;display:flex;flex-direction:column;padding:calc(30px + env(safe-area-inset-top,0px)) 6px 130px;box-sizing:border-box;font-size:1.3rem;line-height:2;animation:zoom 1s cubic-bezier(.2,.8,.2,1) both}
 .full>div{position:relative;width:100%;max-width:34rem;min-height:100%;margin:0 auto;box-sizing:border-box;border:34px solid transparent;border-image:var(--lace) 34 round;background:#f0e0bd padding-box;color:#4a1a14;padding:30px 8px 110px;filter:drop-shadow(0 12px 14px #000a);flex:none}
@@ -168,7 +67,7 @@ button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);curso
 @keyframes drawSig{to{stroke-dashoffset:0}}
 @keyframes zoom{from{transform:scale(.2);opacity:0;border-radius:40px}}
 @keyframes show{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
-@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}.cd-year{animation:none}}
+@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}}
 /* Floating Pill Music Player */
 body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .full{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
@@ -206,13 +105,13 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .m-attach{display:flex;align-items:center;gap:4px}
 .m-icon-btn{width:20px;height:20px;padding:0;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(255,250,240,.85);color:#6b0f1f;display:grid;place-items:center;cursor:pointer;text-decoration:none;font-size:.7rem;line-height:1}
 .m-icon-btn:hover{background:#f3e4c3}
-@media(max-width:420px){.music-bar{gap:7px;padding:7px 9px 7px 11px}.vinyl{width:38px;height:38px}.m-play{width:34px;height:34px}.m-btn{width:25px;height:25px}.m-artist{display:none}.cd-tile{min-width:52px;padding:7px 8px 5px}.cd-num{font-size:1.65rem}}
+@media(max-width:420px){.music-bar{gap:7px;padding:7px 9px 7px 11px}.vinyl{width:38px;height:38px}.m-play{width:34px;height:34px}.m-btn{width:25px;height:25px}.m-artist{display:none}}
 @media(prefers-reduced-motion:reduce){.vinyl,.m-wave i{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="fireworks" aria-hidden="true"></canvas>
 <div id="sky" aria-hidden="true"></div>
-<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 <h1 dir="ltr" style="font:700 2.3rem 'Dancing Script',cursive;color:#ffc2d4">To my fav person ♥</h1>
 <div class="stage">
   <span class="back"></span>
@@ -222,11 +121,8 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
     <p>ضحكتك بتفرق معايا جدًا، ونفسي السنة الجديدة تبقى كلها أيام حلوة ليكي.</p>
     <p>مبسوط إنك في حياتي ❤️</p>
     <svg class="signature" viewBox="0 0 210 85" aria-label="Malik">
-      <!-- Handwritten cursive scribble for "Malik" -->
       <path stroke-width="3.2" d="M16 62 C20 38, 28 16, 33 18 C36 20, 34 45, 38 48 C42 50, 52 24, 58 24 C63 24, 56 54, 62 56 C67 57, 74 44, 80 42 C85 40, 88 47, 86 52 C84 56, 78 55, 78 49 C78 43, 86 41, 89 48 C91 53, 95 54, 100 46 C106 36, 114 14, 118 14 C121 14, 106 49, 112 54 C116 57, 123 47, 127 42 C129 40, 125 53, 130 54 C134 55, 141 44, 145 36 C150 25, 156 12, 158 14 C159 17, 144 48, 148 54 C150 57, 155 47, 162 42 C167 39, 168 44, 162 47 C157 49, 162 54, 174 51 C182 49, 190 45, 194 42"/>
-      <!-- Dot on the "i" -->
       <path stroke-width="3.4" d="M132 28 C133 27, 134 26, 135 26"/>
-      <!-- Casual underline flourish -->
       <path class="sig-underline" stroke-width="2.1" d="M18 72 C62 66, 128 63, 192 61 C198 61, 196 63, 184 65"/>
     </svg>
   </div>
@@ -241,9 +137,14 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   <button id="go">افتحي</button>
 </div>
 <div id="msg" role="status"></div>
-<div class="countdown-wrap">
+<div class="countdown-box">
   <div id="label">فاضل على السنة الجديدة</div>
   <div id="count"></div>
+  <div class="count-units" id="countUnits">
+    <span>ساعات</span>
+    <span>دقائق</span>
+    <span>ثواني</span>
+  </div>
 </div>
 <div class="music-bar" id="musicBar" aria-label="مشغل الأغنية">
   <div class="vinyl" aria-hidden="true"></div>
@@ -297,142 +198,121 @@ for (let i = 0; i < 55; i++) {
   $('sky').append(s);
 }
 
-// Fireworks Engine
-const fwCanvas = $('fireworksCanvas');
-const fwCtx = fwCanvas ? fwCanvas.getContext('2d') : null;
-let fwParticles = [];
-let fwStarted = false;
-let fwTimer = null;
+// Fireworks engine
+const fwCanvas = $('fireworks');
+const fwCtx = fwCanvas.getContext('2d');
+let sparks = [];
+let fwLoopId = null;
+let fwBurstTimer = null;
+let fireworksTriggered = false;
+let forceEnded = false;
 
 function resizeFireworks() {
-  if (!fwCanvas || !fwCtx) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  fwCanvas.width = window.innerWidth * dpr;
-  fwCanvas.height = window.innerHeight * dpr;
-  fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
 }
+resizeFireworks();
+window.addEventListener('resize', resizeFireworks);
 
-function spawnFireworkBurst(x, y) {
-  const colors = ['#f7e3a6', '#ffd86b', '#ff8fab', '#ff4d6d', '#fffaf6'];
+function spawnBurst(x, y) {
+  const palette = ['#ffe27a', '#f3d98d', '#ff8fab', '#ff4d6d', '#fff4d6'];
   const count = 48;
   for (let i = 0; i < count; i++) {
     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-    const speed = 1.6 + Math.random() * 4.6;
-    fwParticles.push({
+    const speed = 2 + Math.random() * 5.2;
+    sparks.push({
       x,
       y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       alpha: 1,
-      decay: 0.012 + Math.random() * 0.014,
-      size: 1.8 + Math.random() * 2.2,
-      color: colors[Math.floor(Math.random() * colors.length)]
+      decay: 0.014 + Math.random() * 0.014,
+      color: palette[i % palette.length],
+      size: 1.8 + Math.random() * 2.2
     });
   }
 }
 
-function animateFireworks() {
-  if (!fwCtx || !fwCanvas) return;
-  fwCtx.globalCompositeOperation = 'destination-out';
-  fwCtx.fillStyle = 'rgba(0, 0, 0, 0.16)';
-  fwCtx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-
-  fwCtx.globalCompositeOperation = 'lighter';
-  for (let i = fwParticles.length - 1; i >= 0; i--) {
-    const p = fwParticles[i];
+function renderFireworks() {
+  fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
     p.x += p.vx;
     p.y += p.vy;
-    p.vy += 0.048; // gravity
+    p.vy += 0.065;
     p.vx *= 0.985;
     p.alpha -= p.decay;
-
-    if (p.alpha <= 0.02) {
-      fwParticles.splice(i, 1);
+    if (p.alpha <= 0) {
+      sparks.splice(i, 1);
       continue;
     }
-
     fwCtx.save();
     fwCtx.globalAlpha = Math.max(0, p.alpha);
     fwCtx.fillStyle = p.color;
+    fwCtx.shadowColor = p.color;
+    fwCtx.shadowBlur = 10;
     fwCtx.beginPath();
     fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
     fwCtx.fill();
     fwCtx.restore();
   }
-
-  requestAnimationFrame(animateFireworks);
-}
-
-function startFireworks() {
-  if (fwStarted || !fwCanvas || !fwCtx) return;
-  fwStarted = true;
-  resizeFireworks();
-  fwCanvas.style.display = 'block';
-
-  // Initial celebratory bursts
-  spawnFireworkBurst(window.innerWidth * 0.28, window.innerHeight * 0.28);
-  setTimeout(() => spawnFireworkBurst(window.innerWidth * 0.72, window.innerHeight * 0.24), 260);
-  setTimeout(() => spawnFireworkBurst(window.innerWidth * 0.5, window.innerHeight * 0.2), 520);
-
-  // Continuous festive fireworks
-  fwTimer = setInterval(() => {
-    spawnFireworkBurst(
-      window.innerWidth * (0.14 + Math.random() * 0.72),
-      window.innerHeight * (0.12 + Math.random() * 0.42)
-    );
-  }, 680);
-
-  animateFireworks();
-}
-
-window.addEventListener('resize', resizeFireworks);
-
-function showCelebrationState() {
-  const labelEl = $('label');
-  const countEl = $('count');
-  if (labelEl) {
-    labelEl.textContent = 'Happy New Year !';
-    labelEl.classList.add('is-celebrating');
+  if (sparks.length > 0 || fwBurstTimer) {
+    fwLoopId = requestAnimationFrame(renderFireworks);
+  } else {
+    fwLoopId = null;
   }
-  if (countEl) {
-    countEl.innerHTML = '<span class="cd-year">2027</span>';
-  }
-  startFireworks();
 }
 
-// Exposed helper to preview fireworks anytime from DevTools Console
-window.testFireworks = function () {
-  showCelebrationState();
+function triggerFireworks(durationMs = 14000) {
+  clearInterval(fwBurstTimer);
+  const launch = () => {
+    const x = fwCanvas.width * (0.18 + Math.random() * 0.64);
+    const y = fwCanvas.height * (0.15 + Math.random() * 0.38);
+    spawnBurst(x, y);
+    if (!fwLoopId) renderFireworks();
+  };
+  launch();
+  setTimeout(launch, 350);
+  const startedAt = Date.now();
+  fwBurstTimer = setInterval(() => {
+    if (Date.now() - startedAt >= durationMs) {
+      clearInterval(fwBurstTimer);
+      fwBurstTimer = null;
+      return;
+    }
+    launch();
+  }, 950);
+}
+
+window.triggerFireworks = triggerFireworks;
+window.testFireworks = () => {
+  forceEnded = true;
+  tick();
+  triggerFireworks(14000);
 };
 
-// Countdown timer
-let celebrated = false;
+// Countdown timer (latches permanently once reached or forced)
 function tick() {
-  const diff = target - Date.now();
-  const d = Math.max(0, Math.ceil(diff / 1000));
+  const now = forceEnded ? target : Date.now();
+  const d = Math.max(0, Math.ceil((target - now) / 1000));
   const p = n => String(n).padStart(2, '0');
-  if (d <= 0) {
-    if (!celebrated) {
-      celebrated = true;
-      showCelebrationState();
+  if (!d) {
+    $('label').textContent = 'Happy New Year !';
+    $('label').classList.add('celebrate');
+    $('count').textContent = '2027';
+    $('countUnits').style.display = 'none';
+    if (!fireworksTriggered) {
+      fireworksTriggered = true;
+      triggerFireworks(18000);
     }
     return;
   }
   const days = Math.floor(d / 86400);
-  const hours = Math.floor(d / 3600) % 24;
-  const mins = Math.floor(d / 60) % 60;
-  const secs = d % 60;
-
-  const tile = (num, unit) => `<div class="cd-tile"><span class="cd-num">${p(num)}</span><span class="cd-unit">${unit}</span></div>`;
-  const parts = [];
-  if (days > 0) parts.push(tile(days, 'أيام'));
-  parts.push(tile(hours, 'ساعات'));
-  parts.push(tile(mins, 'دقائق'));
-  parts.push(tile(secs, 'ثواني'));
-  $('count').innerHTML = parts.join('<span class="cd-sep">:</span>');
+  const hours = days ? Math.floor(d / 3600) : Math.floor(d / 3600) % 24;
+  $('count').textContent = (days ? days + 'd ' : '') + [hours, Math.floor(d / 60) % 60, d % 60].map(p).join(':');
 }
 tick();
-setInterval(tick, 1000);
+window.tickTimer = setInterval(tick, 1000);
 
 // Generate canvas Christmas tree, lace border, and holly SVG
 function decor() {
@@ -527,7 +407,7 @@ function openLetter() {
     $('msg').textContent = 'كلمة السر غلط، جربي تاني';
     return;
   }
-  if (!test && Date.now() < target) {
+  if (!test && !forceEnded && Date.now() < target) {
     $('msg').textContent = 'Come back on 31st December at 12 midnight 💌';
     return;
   }
@@ -535,7 +415,6 @@ function openLetter() {
   $('lock').hidden = true;
   $('lock').style.display = 'none';
   $('msg').textContent = '';
-  // Start music automatically on user unlock gesture (bypasses browser autoplay restrictions)
   if (window.startLoveSong) window.startLoveSong();
   setTimeout(() => {
     const f = document.createElement('div');
@@ -552,7 +431,7 @@ $('pw').onkeydown = e => {
   if (e.key === 'Enter') openLetter();
 };
 
-// Pill Music Player logic (auto-loads bayen_habeet.mp3 with visual/local MP3 fallback)
+// Pill Music Player logic
 (function initMusicPlayer() {
   const bar = $('musicBar');
   const playBtn = $('mPlay');
@@ -573,7 +452,7 @@ $('pw').onkeydown = e => {
   let hasAudio = true;
   let playing = false;
   let fakeTime = 0;
-  let fakeDur = 188; // 3:08 fallback duration
+  let fakeDur = 188;
   let timer = null;
 
   const fmt = s => {
@@ -609,7 +488,6 @@ $('pw').onkeydown = e => {
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
-            // If bayen_habeet.mp3 is missing or fails to decode, keep the player animated cleanly
             hasAudio = false;
             startFakeTimer();
           });
@@ -623,7 +501,6 @@ $('pw').onkeydown = e => {
     if (state) startFakeTimer();
   }
 
-  // Expose helper so opening the envelope starts the song immediately inside the click gesture
   window.startLoveSong = () => {
     if (!playing) setPlaying(true);
   };
@@ -661,7 +538,6 @@ $('pw').onkeydown = e => {
 
   progress.onclick = e => {
     const rect = progress.getBoundingClientRect();
-    // Account for RTL layout direction on progress bar click
     const ratio = Math.max(0, Math.min(1, (rect.right - e.clientX) / rect.width));
     if (hasAudio && audio.duration) {
       audio.currentTime = ratio * audio.duration;
