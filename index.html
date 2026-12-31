@@ -67,43 +67,50 @@ button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);curso
 .signature path{fill:none;stroke:#6b0f1f;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:drawSig 1.6s ease 6.3s forwards}
 .signature path.sig-underline{stroke-dasharray:180;stroke-dashoffset:180;animation:drawSig .7s ease 7.6s forwards}
 
-/* Show more arrow button */
-.show-more-wrap{display:flex;justify-content:center;margin-top:26px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .7s ease,transform .7s ease}
-.show-more-wrap.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+/* Page indicator & navigation controls */
+.page-indicator{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;background:rgba(107,15,31,.1);border:1px solid rgba(107,15,31,.22);color:#6b0f1f;font-size:.9rem;margin-bottom:10px}
+.nav-wrap{display:flex;flex-direction:column;align-items:center;margin-top:24px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .7s ease,transform .7s ease}
+.nav-wrap.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.nav-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .show-more-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#8d0b1f,#5c0312);color:#fff2cc;border:1.5px solid #c9a45c;box-shadow:0 8px 18px rgba(0,0,0,.35);font-family:'Aref Ruqaa',serif;font-size:1.15rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .show-more-btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(0,0,0,.45)}
+.back-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#f7e3a6,#c49a45);color:#4a1a14;border:1.5px solid #9d7529;box-shadow:0 6px 14px rgba(0,0,0,.25);font-family:'Aref Ruqaa',serif;font-size:1.05rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.back-btn:hover{transform:translateY(-2px)}
 .show-more-arrow{display:inline-block;font-size:1.25rem;animation:arrowBounce 1.4s ease-in-out infinite}
 @keyframes arrowBounce{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
 
 /* Page 2: Elapsed counter from 29/11/2026 */
-.since-card{margin:16px auto 12px;padding:18px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(107,15,31,.92),rgba(48,4,12,.96));border:1.5px solid #c9a45c;color:#fff2cc;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.since-card{margin:12px auto 12px;padding:18px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(107,15,31,.92),rgba(48,4,12,.96));border:1.5px solid #c9a45c;color:#fff2cc;box-shadow:0 10px 24px rgba(0,0,0,.32)}
 .since-sub{font-size:1.05rem;color:#f7e3a6;margin-bottom:8px}
 .since-clock{direction:ltr;font-family:'Dancing Script',cursive;font-size:2.5rem;font-weight:700;line-height:1.15;color:#ffe69b}
 .since-units{display:flex;justify-content:center;gap:18px;margin-top:4px;font-size:.92rem;color:#e6c582;direction:ltr}
 .since-wish{margin-top:12px;font-size:1.15rem;color:#ffe69b}
 
 /* Page 3: Timeline cards with seals & snowcaps */
-.timeline{position:relative;display:flex;flex-direction:column;gap:22px;margin:18px 0 8px;padding-right:28px;text-align:right}
+.timeline{position:relative;display:flex;flex-direction:column;gap:22px;margin:14px 0 8px;padding-right:28px;text-align:right}
 .timeline::before{content:'';position:absolute;top:16px;bottom:16px;right:10px;width:2px;background:linear-gradient(to bottom,#c9a45c,#7a0b1c,#c9a45c)}
 .mem-card{position:relative;background:linear-gradient(145deg,#fbf2dc,#ebd5a5);border:1.5px solid #c9a45c;border-radius:12px;padding:20px 16px 14px;box-shadow:0 8px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(32px) scale(.97);filter:blur(4px);transition:opacity 1.05s cubic-bezier(.22,.8,.36,1),transform 1.05s cubic-bezier(.22,.8,.36,1),filter 1.05s ease}
 .mem-card.shown{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 .mem-card::before{content:'♥';position:absolute;right:-28px;top:24px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;color:#f3d98d;background:radial-gradient(circle at 35% 30%,#b3132b,#5c0312);box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 2px #8d0b1f}
 .mem-snow{position:absolute;top:-11px;left:-4px;right:-4px;height:24px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 26' preserveAspectRatio='none'%3E%3Cpath fill='%23fff8f8' d='M0 10C14 2 32 13 52 7C72 1 92 14 116 6C138 0 156 12 178 6C202 0 222 14 246 7C270 1 294 12 320 6V2H0Z'/%3E%3Cpath fill='%23f2f7ff' d='M48 8h6v10c0 3-5 3-5 0zM152 8h5v13c0 3-5 3-5 0zM242 9h5v8c0 3-5 3-5 0z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))}
-.mem-text{font-size:1.2rem;color:#4a1a14;margin:0 0 6px}
+.mem-text{font-size:1.2rem;color:#4a1a14;margin:0 0 4px}
+.mem-note{font-size:1.05rem;color:#6b3b2b;margin:4px 0 6px;line-height:1.7}
 .mem-date{direction:ltr;text-align:left;font-family:'Dancing Script',cursive;font-size:1.35rem;font-weight:700;color:#7a0b1c}
 .mem-wish{margin-top:18px;font-size:1.25rem;color:#6b0f1f;text-align:center;opacity:0;transform:translateY(18px);transition:opacity .95s ease,transform .95s ease}
 .mem-wish.shown{opacity:1;transform:translateY(0)}
 
 /* Page 4: Final word */
-.final-wrap{padding:36px 10px 24px;text-align:center}
-.final-word{font-family:'Aref Ruqaa',serif;font-size:3.3rem;font-weight:700;color:#6b0f1f;text-shadow:0 4px 16px rgba(107,15,31,.22);margin:14px 0}
+.final-wrap{padding:30px 10px 20px;text-align:center}
+.final-word{font-family:'Aref Ruqaa',serif;font-size:3.5rem;font-weight:700;color:#6b0f1f;text-shadow:0 4px 16px rgba(107,15,31,.24);margin:12px 0 8px}
+.final-sub{font-size:1.3rem;color:#4a1a14;margin:0 0 8px;line-height:1.85}
+.final-sub-soft{font-size:1.15rem;color:#6b0f1f;margin:0 0 14px;line-height:1.8}
 .final-heart{font-size:2.4rem;color:#b3132b;display:inline-block;animation:pulseHeart 1.6s ease-in-out infinite}
 @keyframes pulseHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 
 @keyframes drawSig{to{stroke-dashoffset:0}}
 @keyframes zoom{from{transform:scale(.2);opacity:0;border-radius:40px}}
 @keyframes show{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
-@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}.mem-card,.mem-wish,.show-more-wrap{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}.mem-card,.mem-wish,.nav-wrap{opacity:1;transform:none;filter:none}}
 /* Floating Pill Music Player */
 body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .full{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
@@ -439,6 +446,7 @@ function decor() {
 // Multi-page letter controller
 let sinceTimer = null;
 let timelineTimers = [];
+const TOTAL_PAGES = 4;
 
 function clearTimelineTimers() {
   timelineTimers.forEach(id => clearTimeout(id));
@@ -456,15 +464,37 @@ function formatElapsed(ms) {
   };
 }
 
-function makeShowMore(text, onClick) {
+function makeNavControls(pageIndex, nextText, onNext, onBack) {
   const wrap = document.createElement('div');
-  wrap.className = 'show-more-wrap';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'show-more-btn';
-  btn.innerHTML = `<span>${text}</span><span class="show-more-arrow" aria-hidden="true">←</span>`;
-  btn.onclick = onClick;
-  wrap.append(btn);
+  wrap.className = 'nav-wrap';
+
+  const indicator = document.createElement('div');
+  indicator.className = 'page-indicator';
+  indicator.textContent = `ورقة ${pageIndex} / ${TOTAL_PAGES}`;
+  wrap.append(indicator);
+
+  const actions = document.createElement('div');
+  actions.className = 'nav-actions';
+
+  if (onBack) {
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'back-btn';
+    backBtn.innerHTML = '<span>→ رجوع</span>';
+    backBtn.onclick = onBack;
+    actions.append(backBtn);
+  }
+
+  if (nextText && onNext) {
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'show-more-btn';
+    nextBtn.innerHTML = `<span>${nextText}</span><span class="show-more-arrow" aria-hidden="true">←</span>`;
+    nextBtn.onclick = onNext;
+    actions.append(nextBtn);
+  }
+
+  wrap.append(actions);
   return { wrap, reveal: () => wrap.classList.add('visible') };
 }
 
@@ -480,9 +510,9 @@ function renderLetterPage(container, holly, tree, pageIndex) {
 
     if (pageIndex === 1) {
       paper.innerHTML = document.querySelector('.letter').innerHTML;
-      const next = makeShowMore('Show more', () => renderLetterPage(container, holly, tree, 2));
-      paper.append(next.wrap, holly, tree);
-      setTimeout(next.reveal, 8400);
+      const nav = makeNavControls(1, 'Show more', () => renderLetterPage(container, holly, tree, 2), null);
+      paper.append(nav.wrap, holly, tree);
+      setTimeout(nav.reveal, 8400);
     } else if (pageIndex === 2) {
       paper.innerHTML = `
         <h2 class="ar-title">بقالنا قد إيه</h2>
@@ -501,21 +531,43 @@ function renderLetterPage(container, holly, tree, pageIndex) {
       updateSince();
       sinceTimer = setInterval(updateSince, 1000);
 
-      const next = makeShowMore('Show more', () => renderLetterPage(container, holly, tree, 3));
-      paper.append(next.wrap, holly, tree);
-      setTimeout(next.reveal, 1200);
+      const nav = makeNavControls(
+        2,
+        'Show more',
+        () => renderLetterPage(container, holly, tree, 3),
+        () => renderLetterPage(container, holly, tree, 1)
+      );
+      paper.append(nav.wrap, holly, tree);
+      setTimeout(nav.reveal, 1200);
     } else if (pageIndex === 3) {
       const memories = [
-        { text: 'اول مرة لعبنا ببجي', rawDate: '29/4/2026' },
-        { text: 'اول يوم اتكلمنا', rawDate: '27/5/2026' },
-        { text: 'رجعنا نتكلم تاني', rawDate: '29/11/2026' },
-        { text: 'اول مرة قولتيلي بحبك', rawDate: '2/12/2026' }
+        {
+          text: 'اول مرة لعبنا ببجي',
+          note: 'وفاكر الروم برضو اللي خسرتك فيها 40 - 0 😂',
+          rawDate: '29/4/2026'
+        },
+        {
+          text: 'اول يوم اتكلمنا',
+          note: 'ومكنتش أعرف من ساعتها إنك هتبقي جزء من الروتين بتاعي ومن أسعد لحظات حياتي',
+          rawDate: '27/5/2026'
+        },
+        {
+          text: 'رجعنا نتكلم تاني',
+          note: 'من أسعد لحظات حياتي أكيد',
+          rawDate: '29/11/2026'
+        },
+        {
+          text: 'اول مرة قولتيلي بحبك',
+          note: 'وأنا برضو بحبك وهفضل أحبك',
+          rawDate: '2/12/2026'
+        }
       ];
 
       const cardsHtml = memories.map(m => `
         <div class="mem-card">
           <span class="mem-snow" aria-hidden="true"></span>
           <p class="mem-text">${m.text}</p>
+          <p class="mem-note">${m.note}</p>
           <div class="mem-date">— ${m.rawDate}</div>
         </div>
       `).join('');
@@ -526,8 +578,13 @@ function renderLetterPage(container, holly, tree, pageIndex) {
         <p class="mem-wish" id="memWish">وإن شاء الله نفضل نتكلم على طول</p>
       `;
 
-      const next = makeShowMore('Show more', () => renderLetterPage(container, holly, tree, 4));
-      paper.append(next.wrap, holly, tree);
+      const nav = makeNavControls(
+        3,
+        'Show more',
+        () => renderLetterPage(container, holly, tree, 4),
+        () => renderLetterPage(container, holly, tree, 2)
+      );
+      paper.append(nav.wrap, holly, tree);
 
       const cards = Array.from(paper.querySelectorAll('.mem-card'));
       const wish = paper.querySelector('#memWish');
@@ -546,7 +603,7 @@ function renderLetterPage(container, holly, tree, pageIndex) {
           wish.classList.add('shown');
           wish.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
-        next.reveal();
+        nav.reveal();
       }, 350 + cards.length * stepDelay + 600);
       timelineTimers.push(wishId);
     } else if (pageIndex === 4) {
@@ -554,12 +611,19 @@ function renderLetterPage(container, holly, tree, pageIndex) {
         <div class="final-wrap">
           <h2 class="ar-title">كلمة أخيرة</h2>
           <div class="final-word">بحبك</div>
+          <p class="final-sub">وهفضل أحبك ويارب نفضل نتكلم على طول</p>
+          <p class="final-sub-soft">وهفضل أحبك وربنا يخليكي ليا</p>
           <div class="final-heart" aria-hidden="true">♥</div>
         </div>
       `;
-      const backToFirst = makeShowMore('رجوع لأول ورقة', () => renderLetterPage(container, holly, tree, 1));
-      paper.append(backToFirst.wrap, holly, tree);
-      setTimeout(backToFirst.reveal, 700);
+      const nav = makeNavControls(
+        4,
+        'رجوع لأول ورقة',
+        () => renderLetterPage(container, holly, tree, 1),
+        () => renderLetterPage(container, holly, tree, 3)
+      );
+      paper.append(nav.wrap, holly, tree);
+      setTimeout(nav.reveal, 700);
     }
 
     container.scrollTop = 0;
