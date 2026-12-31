@@ -80,18 +80,18 @@ button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);curso
 .since-sub{font-size:1.05rem;color:#f7e3a6;margin-bottom:8px}
 .since-clock{direction:ltr;font-family:'Dancing Script',cursive;font-size:2.5rem;font-weight:700;line-height:1.15;color:#ffe69b}
 .since-units{display:flex;justify-content:center;gap:18px;margin-top:4px;font-size:.92rem;color:#e6c582}
-.since-days{margin-top:10px;font-size:1.1rem;color:#ffd6e0}
+.since-wish{margin-top:12px;font-size:1.15rem;color:#ffe69b}
 
 /* Page 3: Timeline cards with seals & snowcaps */
-.timeline{position:relative;display:flex;flex-direction:column;gap:20px;margin:18px 0 8px;padding-right:28px;text-align:right}
+.timeline{position:relative;display:flex;flex-direction:column;gap:22px;margin:18px 0 8px;padding-right:28px;text-align:right}
 .timeline::before{content:'';position:absolute;top:16px;bottom:16px;right:10px;width:2px;background:linear-gradient(to bottom,#c9a45c,#7a0b1c,#c9a45c)}
-.mem-card{position:relative;background:linear-gradient(145deg,#fbf2dc,#ebd5a5);border:1.5px solid #c9a45c;border-radius:12px;padding:20px 16px 14px;box-shadow:0 8px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.mem-card.shown{opacity:1;transform:translateY(0)}
+.mem-card{position:relative;background:linear-gradient(145deg,#fbf2dc,#ebd5a5);border:1.5px solid #c9a45c;border-radius:12px;padding:20px 16px 14px;box-shadow:0 8px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(28px) scale(.98);filter:blur(3px);transition:opacity 1s cubic-bezier(.22,.8,.36,1),transform 1s cubic-bezier(.22,.8,.36,1),filter 1s ease}
+.mem-card.shown{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 .mem-card::before{content:'♥';position:absolute;right:-28px;top:24px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;color:#f3d98d;background:radial-gradient(circle at 35% 30%,#b3132b,#5c0312);box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 2px #8d0b1f}
 .mem-snow{position:absolute;top:-11px;left:-4px;right:-4px;height:24px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 26' preserveAspectRatio='none'%3E%3Cpath fill='%23fff8f8' d='M0 10C14 2 32 13 52 7C72 1 92 14 116 6C138 0 156 12 178 6C202 0 222 14 246 7C270 1 294 12 320 6V2H0Z'/%3E%3Cpath fill='%23f2f7ff' d='M48 8h6v10c0 3-5 3-5 0zM152 8h5v13c0 3-5 3-5 0zM242 9h5v8c0 3-5 3-5 0z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))}
 .mem-text{font-size:1.2rem;color:#4a1a14;margin:0 0 6px}
 .mem-date{direction:ltr;text-align:left;font-family:'Dancing Script',cursive;font-size:1.35rem;font-weight:700;color:#7a0b1c}
-.mem-wish{margin-top:16px;font-size:1.2rem;color:#6b0f1f;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.mem-wish{margin-top:18px;font-size:1.25rem;color:#6b0f1f;text-align:center;opacity:0;transform:translateY(18px);transition:opacity .95s ease,transform .95s ease}
 .mem-wish.shown{opacity:1;transform:translateY(0)}
 
 /* Page 4: Final word */
@@ -103,7 +103,7 @@ button{background:linear-gradient(135deg,#f7e3a6,#c49a45);color:var(--ink);curso
 @keyframes drawSig{to{stroke-dashoffset:0}}
 @keyframes zoom{from{transform:scale(.2);opacity:0;border-radius:40px}}
 @keyframes show{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
-@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}.mem-card,.mem-wish,.show-more-wrap{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#sky span{animation:none;display:none}.flap,.letter{transition:none}.full,.full>div>*{animation:none}.signature path,.signature path.sig-underline{animation:none;stroke-dashoffset:0}.mem-card,.mem-wish,.show-more-wrap{opacity:1;transform:none;filter:none}}
 /* Floating Pill Music Player */
 body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .full{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
@@ -442,14 +442,12 @@ let timelineObserver = null;
 
 function formatElapsed(ms) {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
-  const days = Math.floor(totalSec / 86400);
   const totalHours = Math.floor(totalSec / 3600);
   const mins = Math.floor(totalSec / 60) % 60;
   const secs = totalSec % 60;
   const p = n => String(n).padStart(2, '0');
   return {
-    clock: `${p(totalHours)}:${p(mins)}:${p(secs)}`,
-    daysText: `يعني ${days} يوم و${Math.floor(totalSec / 3600) % 24} ساعة من 29/11/2026`
+    clock: `${p(totalHours)}:${p(mins)}:${p(secs)}`
   };
 }
 
@@ -490,15 +488,13 @@ function renderLetterPage(container, holly, tree, pageIndex) {
           <div class="since-sub">العد شغال من يوم 29 / 11 / 2026</div>
           <div class="since-clock" id="sinceClock">00:00:00</div>
           <div class="since-units"><span>ساعات</span><span>دقائق</span><span>ثواني</span></div>
-          <div class="since-days" id="sinceDays"></div>
+          <div class="since-wish">وإن شاء الله نفضل العمر كلو مع بعض</div>
         </div>
       `;
       const updateSince = () => {
         const info = formatElapsed(Date.now() - sinceStart);
         const cEl = $('sinceClock');
-        const dEl = $('sinceDays');
         if (cEl) cEl.textContent = info.clock;
-        if (dEl) dEl.textContent = info.daysText;
       };
       updateSince();
       sinceTimer = setInterval(updateSince, 1000);
@@ -508,13 +504,11 @@ function renderLetterPage(container, holly, tree, pageIndex) {
       setTimeout(next.reveal, 1200);
     } else if (pageIndex === 3) {
       const memories = [
-        { date: '29 May 2026', text: '29/4/2026 — اول مرة لعبنا ببجي', rawDate: '29/4/2026', label: 'اول مرة لعبنا ببجي' },
-        { date: '27 May 2026', text: 'اول يوم اتكلمنا', rawDate: '27/5/2026' },
-        { date: '29 Nov 2026', text: 'رجعنا نتكلم تاني', rawDate: '29/11/2026' },
-        { date: '2 Dec 2026', text: 'اول مرة قولتي بحبك', rawDate: '2/12/2026' }
+        { text: 'اول مرة لعبنا ببجي', rawDate: '29/4/2026' },
+        { text: 'اول يوم اتكلمنا', rawDate: '27/5/2026' },
+        { text: 'رجعنا نتكلم تاني', rawDate: '29/11/2026' },
+        { text: 'اول مرة قولتيلي بحبك', rawDate: '2/12/2026' }
       ];
-      memories[0].text = 'اول مرة لعبنا ببجي';
-      memories[0].rawDate = '29/4/2026';
 
       const cardsHtml = memories.map(m => `
         <div class="mem-card">
@@ -535,14 +529,14 @@ function renderLetterPage(container, holly, tree, pageIndex) {
 
       const cards = Array.from(paper.querySelectorAll('.mem-card'));
       const wish = paper.querySelector('#memWish');
-      const revealAllSequentially = () => {
+      const revealGradually = () => {
         cards.forEach((card, idx) => {
-          setTimeout(() => card.classList.add('shown'), idx * 550);
+          setTimeout(() => card.classList.add('shown'), idx * 1050);
         });
         setTimeout(() => {
           if (wish) wish.classList.add('shown');
           next.reveal();
-        }, cards.length * 550 + 450);
+        }, cards.length * 1050 + 800);
       };
 
       if ('IntersectionObserver' in window) {
@@ -550,19 +544,19 @@ function renderLetterPage(container, holly, tree, pageIndex) {
         timelineObserver = new IntersectionObserver(entries => {
           if (!revealed && entries.some(e => e.isIntersecting)) {
             revealed = true;
-            revealAllSequentially();
+            revealGradually();
             timelineObserver.disconnect();
           }
-        }, { root: container, threshold: 0.15 });
+        }, { root: container, threshold: 0.12 });
         timelineObserver.observe(cards[0]);
         setTimeout(() => {
           if (!revealed) {
             revealed = true;
-            revealAllSequentially();
+            revealGradually();
           }
-        }, 700);
+        }, 900);
       } else {
-        revealAllSequentially();
+        revealGradually();
       }
     } else if (pageIndex === 4) {
       paper.innerHTML = `
